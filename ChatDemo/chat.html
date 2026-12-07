@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airplane Mode - Limbo</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#202b3b,#080b11 75%);
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+.app{
+  max-width:500px;
+  height:100dvh;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  background:#0c1018;
+  border-left:1px solid #222b38;
+  border-right:1px solid #222b38;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px;
+  border-bottom:1px solid #252d39;
+}
+
+.avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#8197b8,#27364d);
+  font-weight:bold;
+}
+
+.name{font-weight:bold;font-size:15px}
+.status{font-size:11px;color:#8e9aab;margin-top:4px}
+
+.song{
+  text-align:center;
+  padding:13px;
+  border-bottom:1px solid #252d39;
+}
+
+.song b{letter-spacing:2px;font-size:12px}
+.song p{font-size:10px;color:#8994a5;margin:5px 0 0}
+
+.chat{
+  flex:1;
+  overflow-y:auto;
+  padding:18px 13px;
+}
+
+.date{
+  text-align:center;
+  color:#788598;
+  font-size:10px;
+  margin-bottom:20px;
+  letter-spacing:2px;
+}
+
+.message{
+  width:fit-content;
+  max-width:85%;
+  padding:12px 15px;
+  margin:9px 0;
+  border-radius:17px;
+  font-size:15px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  animation:appear .3s forwards;
+}
+
+.left{
+  background:#222b38;
+  border-bottom-left-radius:4px;
+}
+
+.right{
+  background:linear-gradient(135deg,#347ee8,#1857b8);
+  margin-left:auto;
+  border-bottom-right-radius:4px;
+}
+
+.lyric{
+  background:#222b38;
+  border-bottom-left-radius:4px;
+  color:#e3eaf5;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.time{
+  text-align:right;
+  font-size:9px;
+  color:#b8c5d8;
+  margin-top:5px;
+}
+
+.footer{
+  padding:12px;
+  border-top:1px solid #252d39;
+  background:#0d121b;
+}
+
+#track{
+  text-align:center;
+  color:#8995a7;
+  font-size:10px;
+  margin-bottom:10px;
+  overflow-wrap:anywhere;
+}
+
+.music-controls{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+button{
+  cursor:pointer;
+  border:1px solid #394456;
+  background:#1b2431;
+  color:white;
+  border-radius:20px;
+  padding:10px 14px;
+  font-size:12px;
+}
+
+#file{display:none}
+
+#progress{
+  height:3px;
+  background:#303b4b;
+  margin-bottom:12px;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+#bar{
+  height:100%;
+  width:0%;
+  background:white;
+}
+
+.input-area{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+#messageInput{
+  flex:1;
+  min-width:0;
+  padding:13px 16px;
+  border:1px solid #303b4b;
+  border-radius:25px;
+  outline:none;
+  background:#1a2330;
+  color:white;
+  font-size:14px;
+}
+
+#messageInput::placeholder{color:#8290a3}
+
+#sendBtn{
+  width:43px;
+  height:43px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#347ee8;
+  font-size:17px;
+}
+
+.options{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:10px;
+}
+
+.options label{
+  color:#8995a7;
+  font-size:11px;
+}
+
+#sender{
+  background:#1b2431;
+  color:white;
+  border:1px solid #394456;
+  padding:7px 10px;
+  border-radius:15px;
+  outline:none;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="header">
+    <div style="font-size:25px;color:#aab5c5">‹</div>
+    <div class="avatar">L</div>
+    <div>
+      <div class="name">limbo</div>
+      <div class="status">đang hoạt động</div>
+    </div>
+  </div>
+
+  <div class="song">
+    <b>AIRPLANE MODE</b>
+    <p>LIMBO · LYRIC CHAT</p>
+  </div>
+
+  <div class="chat" id="chat">
+    <div class="date">ILY ALING</div>
+  </div>
+
+  <div class="footer">
+    <div id="track"> ily alingg</div>
+
+    <div class="music-controls">
+      <button onclick="document.getElementById('file').click()">
+        ♫ Chọn MP3
+      </button>
+      <button onclick="toggleMusic()" id="musicBtn">
+        ▶ Phát nhạc
+      </button>
+    </div>
+
+    <input type="file" id="file" accept="audio/*">
+    <audio id="audio"></audio>
+
+    <div id="progress">
+      <div id="bar"></div>
+    </div>
+
+    <div class="input-area">
+      <input
+        type="text"
+        id="messageInput"
+        placeholder="Nhập tin nhắn..."
+        autocomplete="off"
+      >
+      <button id="sendBtn" onclick="sendMessage()">➤</button>
+    </div>
+
+    <div class="options">
+      <label>Gửi tin nhắn dưới tên:</label>
+      <select id="sender">
+        <option value="right">Bạn</option>
+        <option value="left">Limbo</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+const chat = document.getElementById("chat");
+const input = document.getElementById("messageInput");
+const file = document.getElementById("file");
+const track = document.getElementById("track");
+const bar = document.getElementById("bar");
+const musicBtn = document.getElementById("musicBtn");
+const sender = document.getElementById("sender");
+
+const syncedLyrics = [
+  [16.12, "I need to not pick up my phone"],
+  [17.90, "I'll go straight to airplane mode"],
+  [19.79, "Find something to do alone"],
+  [21.97, "I can be a little bit cold"],
+  [24.00, "But my third eye is going blind"],
+  [25.73, "I'm unaligned with my body and mind"],
+  [27.76, "It's playing tricks, I say I'm fine"],
+  [29.83, "But really it's hurting me deep inside"],
+  [31.62, "'Cause I've been dreaming 'bout you, ooh"],
+  [34.93, "I've been wishing that I was next to you, oh"],
+  [39.55, "I've been dreaming of us, oh"],
+  [43.05, "I've been thinking this is not a need or a must, but"],
+  [47.82, "Love has treated me so, so wrong"],
+  [49.87, "This year, all I've got to show are songs"],
+  [51.79, "And I want to be super duper true to you"],
+  [54.39, "But, God, I don't know what to do"],
+  [55.74, "'Cause last year I was just 22"],
+  [58.02, "Feels like it up and flew"],
+  [59.83, "So far away and out of view"],
+  [61.88, "23 seems like me and you"],
+  [63.76, "'Cause I've been dreaming 'bout you, ooh"],
+  [67.65, "I've been wishing I was next to you, ooh"],
+  [71.85, "I've been dreaming of us, oh"],
+  [75.80, "I've been thinking this is not a need or a must (I've been dreaming of us)"]
+];
+
+let lastLyricIndex = -1;
+let audioURL = null;
+
+// Thêm tin nhắn lyric
+function addLyric(text) {
+  const message = document.createElement("div");
+  message.className = "message lyric";
+  message.textContent = text;
+
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// Đồng bộ lyric theo thời gian
+function syncLyrics() {
+  const time = audio.currentTime;
+  let index = -1;
+
+  for (let i = 0; i < syncedLyrics.length; i++) {
+    if (time >= syncedLyrics[i][0]) {
+      index = i;
+    } else {
+      break;
+    }
+  }
+
+  if (index === lastLyricIndex) return;
+
+  lastLyricIndex = index;
+
+  if (index >= 0) {
+    addLyric(syncedLyrics[index][1]);
+  }
+}
+
+// Cập nhật lyric và thanh tiến trình
+audio.addEventListener("timeupdate", function() {
+  syncLyrics();
+
+  if (audio.duration) {
+    bar.style.width =
+      (audio.currentTime / audio.duration * 100) + "%";
+  }
+});
+
+// Khi tua nhạc
+audio.addEventListener("seeked", function() {
+  // Xóa lyric cũ để tránh bị trùng khi tua ngược
+  chat.querySelectorAll(".lyric").forEach(el => el.remove());
+
+  lastLyricIndex = -1;
+  syncLyrics();
+});
+
+// Khi nhạc kết thúc
+audio.addEventListener("ended", function() {
+  musicBtn.textContent = "▶ Phát nhạc";
+});
+
+// Gửi tin nhắn
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  const message = document.createElement("div");
+  message.className = "message " + sender.value;
+  message.textContent = text;
+
+  const time = document.createElement("div");
+  time.className = "time";
+  time.textContent = new Date().toLocaleTimeString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+  message.appendChild(time);
+  chat.appendChild(message);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+  input.focus();
+}
+
+// Nhấn Enter để gửi
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
+
+// Chọn nhạc
+file.addEventListener("change", function() {
+  const selected = file.files[0];
+  if (!selected) return;
+
+  if (audioURL) {
+    URL.revokeObjectURL(audioURL);
+  }
+
+  audioURL = URL.createObjectURL(selected);
+  audio.src = audioURL;
+
+  track.textContent = selected.name;
+  musicBtn.textContent = "▶ Phát nhạc";
+  bar.style.width = "0%";
+
+  lastLyricIndex = -1;
+
+  chat.querySelectorAll(".lyric").forEach(el => el.remove());
+});
+
+// Phát / tạm dừng
+function toggleMusic() {
+  if (!audio.src) {
+    file.click();
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().then(() => {
+      musicBtn.textContent = "Ⅱ Tạm dừng";
+    }).catch(error => {
+      console.error("Không thể phát nhạc:", error);
+    });
+  } else {
+    audio.pause();
+    musicBtn.textContent = "▶ Phát nhạc";
+  }
+}
+</script>
+
+</body>
+</html>
